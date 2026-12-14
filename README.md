@@ -6,7 +6,8 @@
 
 Built for the **Quantum Solana** hackathon (`#quantum-`).
 
-- **Live demo:** see [Deployment](#deployment-vercel) (Vercel)
+- **Live demo:** https://solana-quantum-radar.vercel.app
+- **Try a preset:** [USDC mint](https://solana-quantum-radar.vercel.app/?address=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&cluster=mainnet-beta) · [Jupiter v6 program](https://solana-quantum-radar.vercel.app/?address=JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4&cluster=mainnet-beta)
 - **Stack:** Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · **`@solana/kit` 8** · official **`@solana-program/*`** clients (token, token-2022, stake, system, loader-v3)
 - **No API keys required:** ships with public RPC fallback, and you can optionally plug in your own endpoints.
 
@@ -182,6 +183,8 @@ src/
 scripts/verify.ts             Runs the production pipeline against live accounts (npm run verify)
 tests/engine.test.ts          Offline unit tests: curve classification, PDAs/ATAs, tiers (npm test)
 docs/verification-output.txt  Captured live verification run
+docs/X_THREAD.md              Launch thread for the hackathon submission
+vercel.ts                     Vercel project config (framework preset)
 ```
 
 **Scan pipeline (`scanAddress`)**
@@ -226,6 +229,8 @@ The app is **read-only**: no wallet connection, no signing, no keys.
 | Stablecoin mint | `EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v` (USDC) | **78 CRITICAL** | Mint authority `BJE5…5ruG` and freeze authority `7dGb…Crar` are **single on-curve Ed25519 keys** (M1 +40, M2 +15). ~$7.95B supply (V4 +23). SPL Token program immutable (S1 0). |
 | Immutable program | `TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA` (SPL Token) | **5 MINIMAL** | Owned by BPF Loader 2, so there is no upgrade authority (P3 +5). |
 
+The same five results were reproduced against the **production deployment** (`/api/scan` on Vercel → `api.mainnet-beta.solana.com`, 0 fallbacks, no warnings).
+
 Also verified:
 
 - **Devnet.** SPL Token on devnet → `immutable-program`, 5 MINIMAL, via `api.devnet.solana.com`.
@@ -260,14 +265,14 @@ npm run dev                  # http://localhost:3000
 
 ## Deployment (Vercel)
 
-The app is a standard Next.js project, so no `vercel.json` is needed.
+Production: **https://solana-quantum-radar.vercel.app**. [`vercel.ts`](vercel.ts) pins the framework preset (`nextjs`) via `@vercel/config`, so CLI-created projects build correctly.
 
 **Option A: CLI**
 
 ```bash
 npm i -g vercel
 vercel login
-vercel link                      # create/link the project
+vercel link --yes --project solana-quantum-radar   # create/link the project
 # optional, for full-fidelity history/token indexes:
 vercel env add SOLANA_RPC_MAINNET production
 vercel env add SOLANA_RPC_DEVNET production
