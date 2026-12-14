@@ -1,0 +1,58 @@
+
+=== High-value wallet (EOA) (mainnet-beta) — 14024 ms ===
+9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM
+kind=system-wallet | keyClass=ed25519-pubkey | score=75 CRITICAL
+Wallet (Ed25519 keypair account): an Ed25519 public key exposed on-chain. Quantum Exposure 75/100 (CRITICAL), driven by "Value at risk: $523.33M (9,000,003.4324 SOL + 3155 token position(s))".
+  [critical] +45 V1 Value at risk: $523.33M (9,000,003.4324 SOL + 3155 token position(s))
+  [high    ] +25 K1 Ed25519 public key is exposed on-chain
+  [low     ] + 5 A3 High-visibility address
+  activity: 1000+ sigs, signedRecently=false
+  rpc: https://api.mainnet-beta.solana.com attempts=7 fallbacks=0
+
+=== PDA vault (off-curve) (mainnet-beta) — 1367 ms ===
+CvQZZ23qYDWF2RUpxYJ8y9K4skmuvYEEjH7fK58jtipQ
+kind=system-wallet | keyClass=off-curve | score=13 LOW
+PDA vault controlled by Squads v3 multisig: an off-curve address (no private key). Quantum Exposure 13/100 (LOW), driven by "Multisig member keys are Ed25519".
+  · Squads v3 multisig program upgrade authority: none [-]
+  [medium  ] +10 PV1 Multisig member keys are Ed25519
+  [medium  ] + 3 V2 PDA-held value: $18.97 (0.3355 SOL + 6 token position(s))
+  [info    ] + 0 K3 Off-curve address (PDA): immune at the keypair level
+  [info    ] + 0 S3 Controlling program is immutable
+  activity: 402 sigs, signedRecently=null
+  rpc: https://api.mainnet-beta.solana.com attempts=10 fallbacks=0
+
+=== Upgradeable program (mainnet-beta) — 1365 ms ===
+JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4
+kind=upgradeable-program | keyClass=ed25519-pubkey | score=45 ELEVATED
+Upgradeable program (BPF Upgradeable Loader): an on-curve address whose key holds no post-creation authority. Quantum Exposure 45/100 (ELEVATED), driven by "Upgrade authority is a multisig".
+  · Upgrade authority: CvQZZ23qYDWF2RUpxYJ8y9K4skmuvYEEjH7fK58jtipQ [off-curve / Squads v3 multisig (vault PDA)]
+  [high    ] +30 P1 Upgrade authority is a multisig
+  [medium  ] +15 P2 Heavily used program: large blast radius
+  [info    ] + 0 K4 Address is on-curve, but its key holds no authority
+  activity: 1000+ sigs, signedRecently=null
+  rpc: https://api.mainnet-beta.solana.com attempts=9 fallbacks=0
+
+=== Stablecoin mint (mainnet-beta) — 725 ms ===
+EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+kind=spl-mint | keyClass=ed25519-pubkey | score=78 CRITICAL
+SPL token mint: an on-curve address whose key holds no post-creation authority. Quantum Exposure 78/100 (CRITICAL), driven by "Mint authority: single Ed25519 key".
+  · Mint authority: BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG [ed25519-pubkey]
+  · Freeze authority: 7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar [ed25519-pubkey]
+  · SPL Token Program upgrade authority: none [-]
+  [critical] +40 M1 Mint authority: single Ed25519 key
+  [high    ] +23 V4 Systemic value: $7.95B circulating
+  [medium  ] +15 M2 Freeze authority: single Ed25519 key
+  [info    ] + 0 K4 Address is on-curve, but its key holds no authority
+  [info    ] + 0 S1 Token program is immutable
+  activity: 1000+ sigs, signedRecently=null
+  rpc: https://api.mainnet-beta.solana.com attempts=5 fallbacks=0
+
+=== Immutable program (mainnet-beta) — 614 ms ===
+TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA
+kind=immutable-program | keyClass=ed25519-pubkey | score=5 MINIMAL
+Immutable program (no upgrade authority): an on-curve address whose key holds no post-creation authority. Quantum Exposure 5/100 (MINIMAL), driven by "Immutable program".
+  · Upgrade authority: none [-]
+  [low     ] + 5 P3 Immutable program
+  [info    ] + 0 K4 Address is on-curve, but its key holds no authority
+  activity: 1000+ sigs, signedRecently=null
+  rpc: https://api.mainnet-beta.solana.com attempts=4 fallbacks=0
